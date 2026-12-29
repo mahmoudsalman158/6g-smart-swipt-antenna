@@ -1,0 +1,30 @@
+* ============================================================================
+* M4 Zero-Battery 5.8 GHz Wearable Rectenna — SPICE / CST Design Studio Netlist
+* Source Antenna Touchstone: M3b_OnBody_WithAMC_Flat.s1p (CST Studio Suite 2018)
+* Real On-Body AMC Impedance @ 5.80 GHz: Z_A = 26.96 + j(21.05) Ohm
+* Author: Mahmoud Mohamed Ahmed Abdelrabo Soliman (ECE 426, Zagazig University)
+* ============================================================================
+.PARAM f0=5.8GHz  Pin_dBm=0  Z0=50  RL=2000
+
+* 5.8 GHz RF Incident Power Source (matched to real CST On-Body AMC patch)
+Vrf   n_src  0   SIN(0 0.6325 {f0})
+Rant  n_src  n_ant  26.96
+Lant  n_ant  n_m1   0.578n
+
+* Single Open-Stub Microstrip Matching Network (Jeans/Rogers er_eff=1.58)
+* Series line d = 3.16 mm, Open Shunt Stub l_stub = 15.95 mm
+T_ser  n_m1  0  n_m2  0  Z0=50  TD=0.0132ns
+T_stb  n_m2  0  n_op  0  Z0=50  TD=0.0669ns
+R_op   n_op  0  1e9
+
+* Skyworks SMS7630-079LF Greinacher Voltage Doubler
+C1     n_m2  n_a   10p
+D1     0     n_a   SMS7630
+D2     n_a   n_dc  SMS7630
+C2     n_dc  0     10p
+Cstore n_dc  0     100u
+Rload  n_dc  0     {RL}
+
+.MODEL SMS7630 D(IS=5u RS=20 N=1.05 CJO=0.14p VJ=0.34 M=0.40 BV=2.0 IBV=100u EG=0.69 XTI=2)
+.TRAN 5p 20n 15n
+.END

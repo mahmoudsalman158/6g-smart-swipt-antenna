@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141822"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2B06B"/>
+      <stop offset="100%" stop-color="#C87533"/>
+    </linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2A9D8F"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark Rounded Obsidian Squircle + Fine Copper Frame -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#copper)" stroke-width="2.4"/>
+  <!-- 5.8 GHz Concentric SWIPT Wavefront Arcs (Top & Bottom) -->
+  <path d="M 16 20 Q 32 9 48 20" fill="none" stroke="url(#em)" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+  <path d="M 22 25 Q 32 18 42 25" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 22 40 Q 32 47 42 40" fill="none" stroke="#2A9D8F" stroke-width="2.1" stroke-linecap="round" opacity="0.70"/>
+  <!-- Copper Dipole Arms -->
+  <line x1="10" y1="32" x2="22" y2="32" stroke="url(#copper)" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="42" y1="32" x2="54" y2="32" stroke="url(#copper)" stroke-width="4.2" stroke-linecap="round"/>
+  <!-- Zero-Battery ECG Heartbeat Pulse Right Inside the Antenna Feed -->
+  <polyline points="21,32 26,32 29,24 33,40 36,28 39,32 43,32" fill="none" stroke="#22C55E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle 6G Micro Dot Accent -->
+  <circle cx="32" cy="52" r="2.2" fill="#E89B54"/>
+</svg>
